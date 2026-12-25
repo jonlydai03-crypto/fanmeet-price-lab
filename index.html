@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FanMeet Price Lab | ห้องทดลองตั้งราคาบัตรแฟนมีตติ้ง</title>
+<style>
+:root{--page:#f6f5fa;--card:#fff;--ink:#191919;--ink2:#616161;--line:#e4e3ea;--accent:#5a3fd0;--soft:#efeafd;--sA:#f47230;--sB:#257de0;--sN:#b9b9c2;--warn:#fff4d6;--warnl:#e0a400;--err:#c22f30;--up:#006c10}
+@media (prefers-color-scheme:dark){:root{--page:#0e0d12;--card:#19181e;--ink:#efefef;--ink2:#a5a5ad;--line:#33313b;--accent:#a996f5;--soft:#27213f;--sA:#e76624;--sB:#338ced;--sN:#5c5b66;--warn:#332a0d;--warnl:#d9a520;--err:#ff7b7c;--up:#53c556}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans Thai","Leelawadee UI",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:16px}
+h1{font-size:1.7rem;margin:.2em 0;line-height:1.3}h2{font-size:1.15rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 6px}
+.sub{color:var(--ink2);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;min-width:0}
+.banner{background:var(--warn);border-left:5px solid var(--warnl);border-radius:8px;padding:10px 14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:10px 12px;min-width:0}
+legend{font-weight:700;padding:0 6px}
+label{display:block;font-size:.9rem;margin:6px 0 2px}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+input[aria-invalid=true]{border:2px solid var(--err)}
+input[type=range]{padding:0;accent-color:var(--accent)}
+button{font:inherit;padding:9px 14px;border-radius:9px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer}
+button.main{background:var(--accent);color:var(--card);font-weight:700;width:100%;padding:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.err{color:var(--err);font-size:.9rem}
+.stale{background:var(--warn);border-radius:8px;padding:6px 10px;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile small{color:var(--ink2);display:block}.tile b{font-size:1.6rem;display:block;line-height:1.3}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--ink2);margin-bottom:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.barrow{margin:8px 0}.barrow span{font-size:.85rem}
+.bar{display:flex;gap:2px;height:30px}
+.bar div{min-width:0;border-radius:3px}
+.tip{font-size:.85rem;color:var(--ink2);min-height:1.6em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.tabs{display:flex;gap:8px;margin-top:14px}.tabs button{flex:1;font-weight:700}.tabs button[aria-selected=true]{background:var(--accent);color:var(--card)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg text{fill:var(--ink2);font-size:12px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+.note{font-size:.85rem;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🎫 FanMeet Price Lab<br><span style="font-size:1.1rem">ห้องทดลองตั้งราคาบัตรแฟนมีตติ้ง</span></h1>
+<p class="sub">ผู้จัดงาน: ลองตั้งราคาและกติกาสิทธิพิเศษ ดูสัดส่วนผู้ซื้อและรายรับ · แฟนคลับ: เทียบบัตร 2 ใบว่าใบไหนคุ้มกว่า</p>
+</header>
+<div class="banner"><b>⚠️ ผลจากข้อมูลจำลอง (Synthetic data)</b> — ใช้เพื่อการเรียนรู้และทดสอบระเบียบวิธีวิจัยเท่านั้น ไม่ใช่ความเต็มใจจ่ายจริงของแฟนคลับไทย ห้ามใช้อ้างอิงหรือตัดสินใจทางธุรกิจจริง</div>
+<nav class="tabs" role="tablist"><button type="button" role="tab" id="tabOrg" aria-controls="org">🎤 มุมผู้จัดงาน</button><button type="button" role="tab" id="tabFan" aria-controls="fan">💜 มุมแฟนคลับ</button></nav>
+<div id="org" role="tabpanel">
+<details class="card" open><summary>📖 วิธีใช้ (3 ขั้นตอน)</summary>
+<ol><li>เลือกสถานการณ์สำเร็จรูป หรือปรับ <b>แพ็กเกจ B</b> (แพ็กเกจของคุณ) เอง โดยมีแพ็กเกจ A เป็นทางเลือกอีกใบที่ขายคู่กัน</li><li>กดปุ่ม <b>คำนวณ</b></li><li>ดูว่าคนเลือก A, B หรือไม่ซื้อเท่าใด แล้วกด <b>บันทึกเพื่อเปรียบเทียบ</b> เพื่อวางหลายแบบเทียบกัน</li></ol></details>
+
+<div class="grid">
+<form class="card" id="form" novalidate>
+<h2>ตั้งค่าสถานการณ์</h2>
+<div class="row" id="presets" style="margin:0 0 12px"></div>
+<fieldset><legend>แพ็กเกจ B (ของคุณ)</legend>
+<label for="bPrice">ราคาบัตร (บาท)</label><input id="bPrice" type="number" min="1000" max="15000" step="100" inputmode="numeric">
+<input id="bSlide" type="range" min="4000" max="7000" step="50" aria-label="เลื่อนราคา B">
+<label for="bProb">โอกาสได้ถ่ายภาพ 1:1</label><select id="bProb"></select>
+<label for="bZone">โซนที่นั่ง</label><select id="bZone"></select></fieldset>
+<fieldset><legend>แพ็กเกจ A (ทางเลือกคู่กัน)</legend>
+<label for="aPrice">ราคาบัตร (บาท)</label><input id="aPrice" type="number" min="1000" max="15000" step="100" inputmode="numeric">
+<label for="aProb">โอกาสได้ถ่ายภาพ 1:1</label><select id="aProb"></select>
+<label for="aZone">โซนที่นั่ง</label><select id="aZone"></select></fieldset>
+<details><summary>ตั้งค่าของผู้จัด (สมมติฐานที่คุณกำหนดเอง)</summary>
+<label for="n">จำนวนแฟนคลับที่สนใจ (คน)</label><input id="n" type="number" min="1" max="1000000" step="1">
+<label for="cap">จำนวนบัตร B สูงสุด (เว้นว่าง = ไม่จำกัด)</label><input id="cap" type="number" min="0" step="1">
+<label for="bCost">ต้นทุนต่อบัตร B (บาท)</label><input id="bCost" type="number" min="0" step="100">
+<label for="aCost">ต้นทุนต่อบัตร A (บาท)</label><input id="aCost" type="number" min="0" step="100"></details>
+<div class="err" id="errors" role="alert"></div>
+<div class="row"><button class="main" type="submit">▶ คำนวณ (Calculate)</button></div>
+<div class="row"><button type="button" id="save">บันทึกเพื่อเปรียบเทียบ</button><button type="button" id="reset">↺ Reset to Default</button></div>
+</form>
+
+<main style="min-width:0">
+<div class="stale" id="stale" hidden>มีการแก้ค่า กด “คำนวณ” เพื่ออัปเดตผล (ผลด้านล่างเป็นของค่าเดิม)</div>
+<section class="card" style="margin-top:14px"><h2>ผลลัพธ์</h2><div class="tiles" id="tiles" aria-live="polite"></div><div id="warns"></div><h3>แปลความหมาย</h3><div id="explain"></div></section>
+<section class="card"><h2>แฟนคลับเลือกอะไร</h2>
+<div class="legend"><span><i style="background:var(--sA)"></i>แพ็กเกจ A</span><span><i style="background:var(--sB)"></i>แพ็กเกจ B</span><span><i style="background:var(--sN)"></i>ไม่ซื้อ</span></div>
+<div id="bars"></div><div class="tip" id="barTip">แตะหรือชี้ที่แถบเพื่อดูค่า</div></section>
+<section class="card"><h2 id="chartTitle">ถ้าเปลี่ยนเฉพาะราคา B</h2><div id="chart"></div><div class="tip" id="lineTip">แตะหรือชี้บนกราฟเพื่อดูแต่ละราคา</div><p class="note" id="bestNote"></p></section>
+</main>
+</div>
+
+<section class="card"><h2>เปรียบเทียบสถานการณ์</h2><div class="scroll"><table id="cmp"></table></div><p class="note">บันทึกได้สูงสุด 4 สถานการณ์ (เกินนั้นจะลบอันเก่าสุด) รายการหายเมื่อปิดหน้าเว็บ</p></section>
+
+<section class="card"><h2>ความไม่แน่นอนของผล</h2><p>ลองแทนมูลค่าของ <b>สิทธิ์ในแพ็กเกจ B</b> ด้วยขอบล่างและขอบบนของช่วงความเชื่อมั่น 95% โดยตรึงค่าอื่นไว้</p><div class="scroll"><table id="sens"></table></div><p class="note">เป็นการวิเคราะห์ความอ่อนไหวทีละปัจจัย ไม่ใช่ช่วงความเชื่อมั่น 95% ของส่วนแบ่งตลาดหรือรายรับ</p></section>
+
+<section class="card"><h2>มูลค่าสิทธิพิเศษในแต่ละสถานการณ์จำลอง (บาท)</h2><div class="scroll"><table>
+<tr><th>คุณลักษณะ</th><th>S1 อุดมคติ</th><th>S2 สมจริง</th><th>S3 ท้าทาย (ใช้ในเว็บนี้)</th></tr>
+<tr><td>สุ่ม 5%</td><td>95</td><td>517</td><td>334</td></tr><tr><td>สุ่ม 25%</td><td>1,091</td><td>1,282</td><td>705</td></tr><tr><td>สุ่ม 50%</td><td>1,967</td><td>1,930</td><td>1,377</td></tr><tr><td>การันตี 100%</td><td>3,897</td><td>3,852</td><td>4,228</td></tr><tr><td>โซนกลาง (เทียบโซนหลัง)</td><td>790</td><td>847</td><td>559</td></tr><tr><td>โซนหน้า (เทียบโซนหลัง)</td><td>1,879</td><td>1,809</td><td>1,542</td></tr></table></div>
+<p class="note">ที่มา: รายงาน ตาราง 4.4 (Conditional Logit) เว็บคำนวณส่วนแบ่งตลาดด้วย S3 เพียงชุดเดียว เพราะรายงานแสดงผลจำลองตลาดเฉพาะ S3</p></section>
+
+</div>
+<div id="fan" role="tabpanel" hidden>
+<form class="card" id="fanForm" novalidate>
+<h2>💜 บัตรใบไหนคุ้มกว่า?</h2>
+<details open><summary>📖 วิธีใช้ (3 ขั้นตอน)</summary><ol><li>ใส่ราคา โอกาสได้ถ่ายภาพ และโซนของบัตรทั้ง 2 ใบ</li><li>กด <b>เทียบเลย</b></li><li>อ่านว่าใบไหนคุ้มกว่า และเช็กว่าทั้ง 3 สถานการณ์ในตารางเห็นตรงกันไหม</li></ol></details>
+<p class="sub">กรอกบัตร 2 ใบที่กำลังลังเล แล้วดูว่าเงินที่จ่ายต่างกันคุ้มกับโอกาสและที่นั่งที่ต่างกันไหม</p>
+<div class="two"><fieldset><legend>บัตรใบที่ 1</legend><label for="f1Price">ราคาบัตร (บาท)</label><input id="f1Price" type="number" min="1000" max="15000" step="100" inputmode="numeric"><label for="f1Prob">โอกาสได้ถ่ายภาพ 1:1</label><select id="f1Prob"></select><label for="f1Zone">โซนที่นั่ง</label><select id="f1Zone"></select></fieldset><fieldset><legend>บัตรใบที่ 2</legend><label for="f2Price">ราคาบัตร (บาท)</label><input id="f2Price" type="number" min="1000" max="15000" step="100" inputmode="numeric"><label for="f2Prob">โอกาสได้ถ่ายภาพ 1:1</label><select id="f2Prob"></select><label for="f2Zone">โซนที่นั่ง</label><select id="f2Zone"></select></fieldset></div>
+<div class="err" id="fanErr" role="alert"></div>
+<button class="main" type="submit">เทียบเลย</button>
+<div class="row"><button type="button" id="fanReset">↺ Reset to Default</button></div>
+</form>
+<div class="stale" id="fanStale" hidden>มีการแก้ค่า กด “เทียบเลย” เพื่ออัปเดตผล</div>
+<section class="card"><h2>ผลการเทียบ</h2><div id="fanOut" aria-live="polite"></div></section>
+<section class="card"><h2>ลองกับทั้ง 3 สถานการณ์จำลอง</h2><div class="scroll"><table id="fanTable"></table></div><p class="note">ส่วนได้เปรียบ = (มูลค่าใบ 2 − มูลค่าใบ 1) − (ราคาใบ 2 − ราคาใบ 1) ถ้าทั้ง 3 สถานการณ์ชี้ใบเดียวกัน ข้อสรุปจะมั่นคงกว่า</p></section>
+</div>
+<section class="card"><h2>คำที่ควรรู้</h2>
+<details><summary>ดูความหมายของคำในเว็บนี้</summary><ul>
+<li><b>การันตี / สุ่ม:</b> การันตีคือได้ถ่ายภาพแน่นอน สุ่ม 25% คือผู้ซื้อ 100 คนได้สิทธิ์ราว 25 คน</li>
+<li><b>มูลค่าสิทธิ์ (MWTP):</b> จำนวนเงินที่แฟนคลับเต็มใจจ่ายเพิ่มเพื่อสิ่งนั้น เทียบกับไม่มี</li>
+<li><b>S1, S2, S3:</b> ข้อมูลจำลอง 3 ชุด จากคำตอบที่เรียบร้อย (S1) ไปจนถึงมีคำตอบคุณภาพต่ำและแฟนหลายกลุ่มปนกัน (S3)</li>
+<li><b>ฐานอ้างอิง:</b> แพ็กเกจ B สุ่ม 50% ราคา 5,500 บาท ใช้เทียบว่าผลดีขึ้นหรือแย่ลง</li>
+<li><b>จุด:</b> ผลต่างของเปอร์เซ็นต์ เช่น จาก 30% เป็น 35% คือเพิ่ม 5 จุด</li>
+<li><b>ความเชื่อมั่น 95%:</b> ช่วงที่บอกว่าค่าประมาณอาจคลาดเคลื่อนได้แค่ไหน ยิ่งกว้างยิ่งไม่แน่นอน</li></ul></details></section>
+<section class="card"><h2>แบบจำลอง สมมติฐาน และข้อจำกัด</h2>
+<details><summary>สมการที่ใช้คำนวณ</summary>
+<p>อรรถประโยชน์: V<sub>j</sub> = 0.451 × (MWTP<sub>โอกาส</sub> + MWTP<sub>โซน</sub> − ราคา<sub>j</sub>) / 1,000<br>ทางเลือกไม่ซื้อ: V<sub>0</sub> = −1.014<br>สัดส่วนผู้เลือก: P<sub>j</sub> = e<sup>Vj</sup> / (e<sup>VA</sup> + e<sup>VB</sup> + e<sup>V0</sup>)<br>รายรับ = จำนวนแฟนคลับ × (P<sub>A</sub>×ราคา<sub>A</sub> + P<sub>B</sub>×ราคา<sub>B</sub>)<br>ผู้ได้ถ่ายภาพคาดหวัง = ผู้ซื้อแพ็กเกจ × โอกาสได้สิทธิ์</p><p>มุมแฟนคลับ: มูลค่า = MWTP<sub>โอกาส</sub> + MWTP<sub>โซน</sub> แล้วเทียบส่วนต่างมูลค่ากับส่วนต่างราคา (คำว่า “สูสี” คือต่างไม่เกิน 300 บาท ซึ่งเป็นเกณฑ์ที่เว็บกำหนดเอง)</p></details>
+<details><summary>ค่าไหนมาจากรายงาน ค่าไหนเพิ่มเอง</summary>
+<ul><li><b>จากรายงาน:</b> สัมประสิทธิ์ราคา −0.451 (ตาราง 4.3, S3), มูลค่า MWTP และช่วงความเชื่อมั่น (ตาราง 4.4), สถานการณ์สำเร็จรูป 4 แบบ (ตาราง 4.8)</li>
+<li><b>คำนวณย้อนกลับ:</b> ค่าคงที่ของทางเลือกไม่ซื้อ (−1.014) และโซนในตาราง 4.8 (A = โซนกลาง, B = โซนหน้า) ไม่ได้ระบุในรายงาน ได้จากการหาค่าที่ทำให้ผลตรงกับตาราง</li>
+<li><b>สมมติฐานเพิ่ม:</b> จำนวนแฟนคลับ ต้นทุน และจำนวนบัตร เมื่อบัตร B หมด ผู้ที่ต้องการเกินจำนวนจะไม่ย้ายไปซื้อ A</li></ul></details>
+<details open><summary>ข้อจำกัด</summary>
+<ul><li>ข้อมูลจำลองทั้งหมด ผลขึ้นกับพารามิเตอร์ที่ใช้สร้างข้อมูล</li><li>ผลรันของรายงานระบุว่า Conditional Logit ของ S3 ยังไม่ลู่เข้าตามเกณฑ์ (converged=False)</li><li>เมื่อเทียบกับค่าจริงที่ใช้สร้างข้อมูล MWTP ของ S3 ต่ำกว่าราว 12–50% และแบบจำลอง Latent Class อธิบายข้อมูล S3 ได้ดีกว่า</li><li>เป็นค่าเฉลี่ยของกลุ่ม ไม่ใช่คำทำนายรายบุคคล และไม่แยกตามรายได้หรือความผูกพัน</li><li>ราคานอกช่วง 4,000–7,000 บาทเป็นการคาดการณ์นอกช่วงที่รายงานจำลองไว้</li><li>ครอบคลุมผู้มีอายุ 18 ปีขึ้นไป</li><li>ความสัมพันธ์ในแบบจำลองมาจากการเลือกในสถานการณ์สมมติ ไม่ใช่หลักฐานเชิงเหตุผลในตลาดจริง</li></ul></details>
+</section>
+<footer class="note">ผู้พัฒนา: นางสาวนภัทร ศุภกิจโกศล<br>อ้างอิง: นภัทร ศุภกิจโกศล. <i>การวิเคราะห์ความเต็มใจจ่ายของแฟนคลับต่อรูปแบบการให้สิทธิพิเศษแบบสุ่มและแบบการันตีในการจัดงานแฟนมีตติ้งในประเทศไทย</i>. รายงานวิชา ECON408 Research Methods in Economics<br>เว็บนี้คำนวณในเครื่องของคุณทั้งหมด ไม่เก็บหรือส่งข้อมูลใด ๆ</footer>
+</div>
+<script>
+"use strict";
+const BP=0.451,V0=-1.014;
+const PROB={5:[334,-121,765],25:[705,267,1108],50:[1377,792,1973],100:[4228,3780,4775]};
+const ZONE={rear:[0,"หลัง"],mid:[559,"กลาง"],front:[1542,"หน้า"]};
+const BASE={aPrice:4000,aProb:25,aZone:"mid",bPrice:5500,bProb:50,bZone:"front",n:100,cap:null,aCost:0,bCost:0};
+const $=id=>document.getElementById(id);
+const fmt=x=>Math.round(x).toLocaleString("en-US");
+const pct=x=>(x*100).toFixed(1)+"%";
+const probName=p=>+p===100?"การันตี 100%":"สุ่ม "+p+"%";
+
+function model(s,override){
+  const va=BP*(PROB[s.aProb][0]+ZONE[s.aZone][0]-s.aPrice)/1000;
+  const bm=override===undefined?PROB[s.bProb][0]:override;
+  const vb=BP*(bm+ZONE[s.bZone][0]-s.bPrice)/1000;
+  const e=[Math.exp(va),Math.exp(vb),Math.exp(V0)],t=e[0]+e[1]+e[2];
+  const [pA,pB,p0]=e.map(x=>x/t);
+  const qA=pA*s.n,dB=pB*s.n,qB=s.cap===null?dB:Math.min(dB,s.cap);
+  const rev=qA*s.aPrice+qB*s.bPrice;
+  return {pA,pB,p0,qA,qB,dB,rev,profit:rev-qA*s.aCost-qB*s.bCost,winA:qA*s.aProb/100,winB:qB*s.bProb/100};
+}
+const hasCost=s=>s.aCost>0||s.bCost>0;
+const objective=s=>hasCost(s)?model(s).profit:model(s).rev;
+function bestPrice(s){let best=4000,v=-Infinity;for(let p=4000;p<=7000;p+=10){const x=objective({...s,bPrice:p});if(x>v){v=x;best=p}}return best}
+
+const FIELDS=[["aPrice","ราคา A",1000,15000],["bPrice","ราคา B",1000,15000],["n","จำนวนแฟนคลับ",1,1000000],["cap","จำนวนบัตร B",0,1000000],["aCost","ต้นทุน A",0,15000],["bCost","ต้นทุน B",0,15000]];
+function read(){
+  const s={aProb:+$("aProb").value,bProb:+$("bProb").value,aZone:$("aZone").value,bZone:$("bZone").value},errs=[];
+  for(const [id,name,lo,hi] of FIELDS){
+    const el=$(id),raw=el.value.trim();let bad=false;
+    if(id==="cap"&&raw===""&&!el.validity.badInput){s.cap=null}
+    else{const x=Number(raw);
+      bad=raw===""||!Number.isFinite(x)||x<lo||x>hi||((id==="n"||id==="cap")&&!Number.isInteger(x));
+      if(bad)errs.push(`${name}: กรอก${id==="n"||id==="cap"?"จำนวนเต็ม":"ตัวเลข"} ${fmt(lo)}–${fmt(hi)}`);else s[id]=x}
+    el.setAttribute("aria-invalid",bad);
+  }
+  $("errors").innerHTML=errs.join("<br>");
+  if(errs.length){["aCost","bCost","cap","n"].some(i=>$(i).getAttribute("aria-invalid")==="true")&&($("n").closest("details").open=true);return null}
+  return s;
+}
+function write(s){for(const k in s)$(k).value=s[k]===null?"":s[k];$("bSlide").value=s.bPrice;document.querySelectorAll("[aria-invalid]").forEach(e=>e.setAttribute("aria-invalid",false));$("errors").textContent=""}
+
+let current={...BASE},saved=[];
+function delta(a,b,unit){const d=a-b;if(Math.abs(d)<(unit==="จุด"?0.05:0.5))return"เท่าฐาน";return(d>0?"▲ +":"▼ −")+(unit==="จุด"?Math.abs(d).toFixed(1):fmt(Math.abs(d)))+" "+unit+" จากฐาน"}
+
+function render(){
+  const s=current,r=model(s),b=model({...BASE,n:s.n,aCost:s.aCost,bCost:s.bCost});
+  const tile=(t,v,d)=>`<div class="tile"><small>${t}</small><b>${v}</b><small>${d}</small></div>`;
+  $("tiles").innerHTML=
+    tile("เลือกแพ็กเกจ B",pct(r.pB),delta(r.pB*100,b.pB*100,"จุด"))+
+    tile("ไม่ซื้อบัตร",pct(r.p0),delta(r.p0*100,b.p0*100,"จุด"))+
+    tile(`รายรับจาก ${fmt(s.n)} คน`,fmt(r.rev)+" ฿",delta(r.rev,b.rev,"฿"))+
+    (hasCost(s)?tile("รายรับหลังหักต้นทุนต่อบัตร",fmt(r.profit)+" ฿",delta(r.profit,b.profit,"฿")):"")+
+    tile("ต้องจัดถ่ายภาพ 1:1 (คาดหวัง)",fmt(r.winA+r.winB)+" คน",`A ${fmt(r.winA)} + B ${fmt(r.winB)} คน`);
+  const w=[];
+  if([s.aPrice,s.bPrice].some(p=>p<4000||p>7000))w.push("มีราคาอยู่นอกช่วง 4,000–7,000 บาท ผลเป็นการคาดการณ์นอกช่วงที่รายงานจำลองไว้ ความน่าเชื่อถือต่ำลง");
+  if(s.cap!==null&&r.dB>s.cap)w.push(`ความต้องการบัตร B ราว ${fmt(r.dB)} ใบ แต่มีเพียง ${fmt(s.cap)} ใบ รายรับคิดตามจำนวนที่มี (สัดส่วนในกราฟคือความต้องการ)`);
+  if(s.bProb===5)w.push("มูลค่าของโอกาส 5% ประมาณได้ไม่แม่น ช่วงความเชื่อมั่นคร่อมศูนย์");
+  $("warns").innerHTML=w.map(x=>`<div class="banner">${x}</div>`).join("");
+  const value=PROB[s.bProb][0]+ZONE[s.bZone][0];
+  $("explain").innerHTML=`<p>จากแฟนคลับ 100 คน แบบจำลองคาดว่าเลือก B ราว <b>${Math.round(r.pB*100)} คน</b> เลือก A ราว ${Math.round(r.pA*100)} คน และไม่ซื้อราว ${Math.round(r.p0*100)} คน</p>
+  <p>สิทธิ์ “${probName(s.bProb)}” รวมที่นั่งโซน${ZONE[s.bZone][1]} มีมูลค่าส่วนเพิ่มราว <b>${fmt(value)} บาท</b> เมื่อเทียบกับไม่มีสิทธิ์ถ่ายภาพและนั่งโซนหลัง ตัวเลขนี้ใช้เปรียบเทียบระหว่างแพ็กเกจ ไม่ใช่ราคาสูงสุดที่คนยอมจ่าย เพราะยังไม่รวมมูลค่าของการเข้าชมงานเอง</p>
+  <p>การเปลี่ยนจากสุ่ม 50% เป็นการันตี 100% เพิ่มมูลค่าราว ${fmt(PROB[100][0]-PROB[50][0])} บาท (ค่าเฉลี่ยใน S3)</p>`;
+  bars(r);chart(s);table();sens(s);
+}
+function bars(r){
+  const rows=[["ฐานอ้างอิง (สุ่ม 50% @5,500)",model(BASE)],["สถานการณ์ปัจจุบัน",r],...saved.map((x,i)=>["บันทึก "+(i+1),model(x)])];
+  $("bars").innerHTML=rows.map(([name,m])=>`<div class="barrow"><span>${name}: A ${pct(m.pA)} · B ${pct(m.pB)} · ไม่ซื้อ ${pct(m.p0)}</span><div class="bar">${[["A",m.pA],["B",m.pB],["ไม่ซื้อ",m.p0]].map(([k,v],i)=>`<div tabindex="0" style="width:${v*100}%;background:var(--${["sA","sB","sN"][i]})" data-t="${name} — ${k}: ${pct(v)}"></div>`).join("")}</div></div>`).join("");
+  $("bars").querySelectorAll("[data-t]").forEach(el=>el.onpointerenter=el.onfocus=el.onclick=()=>$("barTip").textContent=el.dataset.t);
+}
+function chart(s){
+  const money=hasCost(s)?"รายรับหลังหักต้นทุน":"รายรับ";
+  $("chartTitle").textContent=`ถ้าเปลี่ยนเฉพาะราคา B: ${money} (บาท)`;
+  const lo=Math.min(4000,s.bPrice),hi=Math.max(7000,s.bPrice),pts=[];
+  for(let i=0;i<=120;i++){const p=lo+(hi-lo)*i/120;pts.push([p,objective({...s,bPrice:p})])}
+  const cur=objective(s),ys=pts.map(p=>p[1]).concat(cur);let mn=Math.min(...ys),mx=Math.max(...ys);const pad=(mx-mn)*.12||Math.abs(mx)*.05||1;mn-=pad;mx+=pad;
+  const W=Math.max(300,$("chart").clientWidth||600),H=260,L=70,R=14,T=12,B=32;
+  const X=p=>L+(p-lo)/(hi-lo)*(W-L-R),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+  let g="";for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+  const k=W<480?2:3;for(let i=0;i<=k;i++){const p=lo+(hi-lo)*i/k;g+=`<text x="${X(p)}" y="${H-10}" text-anchor="${i===0?"start":i===k?"end":"middle"}">${fmt(p)} ฿</text>`}
+  const best=bestPrice(s),bv=objective({...s,bPrice:best});
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟ${money}ตามราคาแพ็กเกจ B">${g}
+   <polyline fill="none" stroke="var(--sB)" stroke-width="2" points="${pts.map(([p,v])=>X(p)+","+Y(v)).join(" ")}"/>
+   <path d="M${X(best)} ${Y(bv)-7}l7 7-7 7-7-7z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+   <circle cx="${X(s.bPrice)}" cy="${Y(cur)}" r="5" fill="var(--sB)" stroke="var(--card)" stroke-width="2"/>
+   <line id="cross" y1="${T}" y2="${H-B}" stroke="var(--ink2)" visibility="hidden"/></svg>`;
+  const svg=$("chart").firstElementChild;
+  svg.onpointermove=svg.onpointerdown=ev=>{const box=svg.getBoundingClientRect(),x=(ev.clientX-box.left)*W/box.width;const p=Math.round(Math.min(hi,Math.max(lo,lo+(x-L)/(W-L-R)*(hi-lo)))/50)*50;const c=$("cross");c.setAttribute("x1",X(p));c.setAttribute("x2",X(p));c.setAttribute("visibility","visible");$("lineTip").textContent=`ราคา B ${fmt(p)} ฿ → ${money} ${fmt(objective({...s,bPrice:p}))} ฿`};
+  const edge=best===4000||best===7000?" (อยู่ที่ขอบของช่วง จึงยังสรุปไม่ได้ว่าเป็นจุดสูงสุดจริง)":"";
+  $("bestNote").innerHTML=`● ราคาปัจจุบัน ◇ ราคาที่ให้${money}สูงสุดในช่วง 4,000–7,000 บาท: <b>ราว ${fmt(best)} บาท</b> (${fmt(bv)} บาท)${edge} โดยตรึงค่าอื่นไว้`;
+}
+function table(){
+  const rows=[["ฐานอ้างอิง",BASE],["ปัจจุบัน",current],...saved.map((x,i)=>["บันทึก "+(i+1),x])];
+  $("cmp").innerHTML="<tr><th>สถานการณ์</th><th>แพ็กเกจ A</th><th>แพ็กเกจ B</th><th>แฟนคลับ</th><th>% A</th><th>% B</th><th>% ไม่ซื้อ</th><th>รายรับ (฿)</th><th>หลังหักต้นทุน (฿)</th></tr>"+
+  rows.map(([n,s])=>{const m=model(s),d=k=>`${fmt(s[k+"Price"])} ฿ · ${probName(s[k+"Prob"])} · โซน${ZONE[s[k+"Zone"]][1]}`;return`<tr><td>${n}</td><td>${d("a")}</td><td>${d("b")}</td><td>${fmt(s.n)}</td><td>${pct(m.pA)}</td><td>${pct(m.pB)}</td><td>${pct(m.p0)}</td><td>${fmt(m.rev)}</td><td>${fmt(m.profit)}</td></tr>`}).join("");
+}
+function sens(s){
+  const [mid,l,h]=PROB[s.bProb];
+  $("sens").innerHTML="<tr><th>มูลค่าสิทธิ์ B</th><th>บาท</th><th>% B</th><th>% ไม่ซื้อ</th><th>รายรับ (฿)</th></tr>"+
+  [["ขอบล่าง",l],["ค่าประมาณกลาง",mid],["ขอบบน",h]].map(([n,v])=>{const m=model(s,v);return`<tr><td>${n}</td><td>${fmt(v)}</td><td>${pct(m.pB)}</td><td>${pct(m.p0)}</td><td>${fmt(m.rev)}</td></tr>`}).join("");
+}
+
+for(const k of ["a","b"]){
+  $(k+"Prob").innerHTML=Object.keys(PROB).map(p=>`<option value="${p}">${probName(p)}</option>`).join("");
+  $(k+"Zone").innerHTML=Object.entries(ZONE).map(([z,v])=>`<option value="${z}">โซน${v[1]}</option>`).join("");
+}
+for(const [name,prob,price] of [["เดิม: สุ่ม 50% 5,500",50,5500],["การันตี 5,500",100,5500],["การันตี 6,500",100,6500],["การันตี 7,000",100,7000]]){
+  const btn=document.createElement("button");btn.type="button";btn.textContent=name;
+  btn.onclick=()=>{write({...BASE,bProb:prob,bPrice:price});submit()};$("presets").append(btn);
+}
+function submit(){const s=read();if(!s)return false;current=s;$("stale").hidden=true;render();return true}
+$("form").onsubmit=e=>{e.preventDefault();if(submit()&&innerWidth<=860)$("tiles").scrollIntoView({behavior:"smooth",block:"center"})};
+$("form").oninput=e=>{if(e.target.id==="bSlide")$("bPrice").value=e.target.value;if(e.target.id==="bPrice")$("bSlide").value=e.target.value;$("stale").hidden=false};
+$("save").onclick=()=>{if(!submit())return;saved.push({...current});if(saved.length>4)saved.shift();render()};
+$("reset").onclick=()=>{saved=[];write(BASE);$("lineTip").textContent="แตะหรือชี้บนกราฟเพื่อดูแต่ละราคา";$("barTip").textContent="แตะหรือชี้ที่แถบเพื่อดูค่า";submit()};
+let rt,lastW=innerWidth;addEventListener("resize",()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>chart(current),150)});
+
+const SC={S1:{5:95,25:1091,50:1967,100:3897,rear:0,mid:790,front:1879},S2:{5:517,25:1282,50:1930,100:3852,rear:0,mid:847,front:1809},S3:{5:334,25:705,50:1377,100:4228,rear:0,mid:559,front:1542}};
+const SCNAME={S1:"S1 อุดมคติ",S2:"S2 สมจริง",S3:"S3 ท้าทาย (ค่าหลัก)"};
+const FAN={f1Price:4000,f1Prob:25,f1Zone:"mid",f2Price:5500,f2Prob:50,f2Zone:"front"};
+const verdict=n=>Math.abs(n)<=300?"สูสี":n>0?"ใบที่ 2 คุ้มกว่า":"ใบที่ 1 คุ้มกว่า";
+function compare(){
+  const errs=[],v={};
+  for(const i of [1,2]){
+    const el=$("f"+i+"Price"),x=Number(el.value),bad=el.value.trim()===""||!(x>=1000&&x<=15000);
+    el.setAttribute("aria-invalid",bad);if(bad)errs.push(`ราคาบัตรใบที่ ${i}: กรอกตัวเลข 1,000–15,000`);
+    v[i]={price:x,prob:+$("f"+i+"Prob").value,zone:$("f"+i+"Zone").value};
+  }
+  $("fanErr").innerHTML=errs.join("<br>");if(errs.length)return;
+  const a=v[1],b=v[2],dp=b.price-a.price;
+  const calc=m=>{const x=m[a.prob]+m[a.zone],y=m[b.prob]+m[b.zone];return {x,y,dv:y-x,net:y-x-dp}};
+  const all=Object.entries(SC).map(([k,m])=>[k,calc(m)]),r=calc(SC.S3);
+  const agree=all.every(([,c])=>verdict(c.net)===verdict(r.net));
+  const tile=(t,val,d)=>`<div class="tile"><small>${t}</small><b>${val}</b><small>${d}</small></div>`;
+  const same=a.price===b.price&&a.prob===b.prob&&a.zone===b.zone;
+  const head=same?"บัตรทั้งสองใบเหมือนกัน":verdict(r.net)==="สูสี"?"⚖️ สูสี เลือกตามที่คุณให้ความสำคัญ":"👉 "+verdict(r.net);
+  const signed=n=>(n>0?"+":n<0?"−":"")+fmt(Math.abs(n))+" ฿";
+  $("fanOut").innerHTML=`<p style="font-size:1.4rem;font-weight:700;margin:0 0 10px">${head}</p>
+  <div class="tiles">${tile("ใบ 2 ราคาต่างจากใบ 1",signed(dp),"เงินที่จ่ายต่างกัน")}${tile("ใบ 2 มูลค่าสิทธิ์และโซนต่างจากใบ 1",signed(r.dv),"ค่าเฉลี่ยจากแบบจำลอง S3")}
+  ${tile("โอกาสได้ถ่ายภาพ ใบ 1",a.prob+"%",a.prob===100?"ได้แน่นอน":`ใน 100 คน ไม่ได้ ${100-a.prob} คน`)}${tile("โอกาสได้ถ่ายภาพ ใบ 2",b.prob+"%",b.prob===100?"ได้แน่นอน":`ใน 100 คน ไม่ได้ ${100-b.prob} คน`)}</div>
+  ${same?"":`<p>${agree?"ทั้ง 3 สถานการณ์จำลองให้ข้อสรุปเดียวกัน":"<b>ข้อสรุปเปลี่ยนไปตามสถานการณ์จำลอง</b> จึงยังไม่ควรถือว่าใบไหนคุ้มกว่าชัดเจน"}</p>`}
+  <p class="note">เป็นค่าเฉลี่ยจากข้อมูลจำลอง ไม่ใช่มูลค่าสำหรับคุณโดยเฉพาะ และไม่ได้บอกว่าควรซื้อหรือไม่ ลองถามตัวเองว่าถ้าจ่ายแล้วสุ่มไม่ได้ จะยังพอใจกับบัตรใบนั้นไหม</p>`
+  +([a.price,b.price].some(p=>p<4000||p>7000)?'<div class="banner">มีราคาอยู่นอกช่วง 4,000–7,000 บาทที่รายงานใช้จำลอง ความน่าเชื่อถือต่ำลง</div>':"");
+  $("fanTable").innerHTML="<tr><th>สถานการณ์</th><th>ข้อสรุป</th><th>ส่วนได้เปรียบใบ 2</th><th>มูลค่าใบ 1</th><th>มูลค่าใบ 2</th></tr>"+all.map(([k,c])=>`<tr><td>${SCNAME[k]}</td><td>${same?"เท่ากัน":verdict(c.net)}</td><td>${signed(c.net)}</td><td>${fmt(c.x)}</td><td>${fmt(c.y)}</td></tr>`).join("");
+  $("fanStale").hidden=true;
+}
+for(const i of [1,2]){$("f"+i+"Prob").innerHTML=$("aProb").innerHTML;$("f"+i+"Zone").innerHTML=$("aZone").innerHTML}
+const fanWrite=()=>{for(const k in FAN)$(k).value=FAN[k];compare()};
+$("fanForm").onsubmit=e=>{e.preventDefault();compare()};
+$("fanForm").oninput=()=>$("fanStale").hidden=false;
+$("fanReset").onclick=fanWrite;
+function show(fan){
+  $("org").hidden=fan;$("fan").hidden=!fan;
+  $("tabOrg").setAttribute("aria-selected",!fan);$("tabFan").setAttribute("aria-selected",fan);
+  if(!fan)chart(current);
+}
+$("tabOrg").onclick=()=>{history.replaceState(null,"","#org");show(false)};
+$("tabFan").onclick=()=>{history.replaceState(null,"","#fan");show(true)};
+addEventListener("hashchange",()=>show(location.hash==="#fan"));
+write(BASE);render();fanWrite();show(location.hash==="#fan");
+</script>
+</body>
+</html>
